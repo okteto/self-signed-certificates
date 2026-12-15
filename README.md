@@ -1,6 +1,6 @@
 # Generate self-signed certificates for Okteto Enterprise
 
-This guide will show you how to use self-signed certificates with your Okteto Enterprise instance. This assumes that you are already familiar with [Okteto's deployment guide](https://okteto.com/docs/enterprise/install/deployment/). 
+This guide will show you how to use self-signed certificates with your Okteto Enterprise instance. This assumes that you are already familiar with [Okteto's deployment guide](https://www.okteto.com/docs/get-started/install/). 
 
 ## Generate the Certificates 
 
@@ -55,7 +55,7 @@ kubectl create secret generic self-signed-ca --from-file=ca.crt=intermediate_ca.
 
 ## Configure Okteto to use your self-signed certificates
 
-Update your helm configuration file to use the certificates we created by adding the values below. You can see the extended version [of this instructions here](https://okteto.com/docs/enterprise/administration/certificates/).
+Update your helm configuration file to use the certificates we created by adding the values below. You can see the extended version [of this instructions here](https://www.okteto.com/docs/self-hosted/install/certificates/).
 
 ```
 wildcardCertificate:
@@ -73,7 +73,7 @@ ingress-nginx:
       default-ssl-certificate: $(POD_NAMESPACE)/self-signed-certificate
 ```
 
-Install (or upgrade) your instance by following [these instructions](https://okteto.com/docs/enterprise/install/deployment/#deploy-the-okteto-enterprise-chart). 
+Install (or upgrade) your instance by following [these instructions](https://www.okteto.com/docs/get-started/install/). 
 
 Once the install/upgrade command finishes, your Okteto Enterprise instance will be configured to the self-signed certificates you provided. 
 
